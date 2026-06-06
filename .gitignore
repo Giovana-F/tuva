@@ -1,0 +1,66 @@
+# ================================
+# VARIÁVEIS DE AMBIENTE — NUNCA SUBIR
+# ================================
+.env
+.env.local
+.env.development
+.env.production
+.env*.local
+
+# ================================
+# DEPENDÊNCIAS
+# ================================
+node_modules/
+**/node_modules/
+
+# ================================
+# NEXT.JS (frontend)
+# ================================
+tuva-frontend/.next/
+tuva-frontend/out/
+tuva-frontend/build/
+tuva-frontend/.vercel
+
+# ================================
+# BUILD / DIST (backend)
+# ================================
+tuva-backend/dist/
+tuva-backend/build/
+
+# ================================
+# PRISMA
+# ================================
+tuva-backend/prisma/dev.db
+tuva-backend/prisma/dev.db-journal
+
+# ================================
+# LOGS
+# ================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# ================================
+# SISTEMA OPERACIONAL
+# ================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ================================
+# EDITORES
+# ================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ================================
+# MISC
+# ================================
+.npm
+.cache/
+coverage/
