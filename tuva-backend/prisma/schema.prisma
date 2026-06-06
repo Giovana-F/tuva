@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  PROFESSOR
+  ALUNO
+}
+
+model User {
+  id       String   @id @default(uuid())
+  nome     String
+  email    String   @unique
+  senha    String
+  role     Role
+  criadoEm DateTime @default(now())
+
+  quizzes      Quiz[]
+  participacoes Participacao[]
+
+  @@map("users")
+}
+
+model Quiz {
+  id          String   @id @default(uuid())
+  titulo      String
+  perguntas   Json
+  professorId String
+  criadoEm    DateTime @default(now())
+
+  professor User     @relation(fields: [professorId], references: [id])
+  sessoes   Sessao[]
+
+  @@map("quizzes")
+}
+
+enum StatusSessao {
+  AGUARDANDO
+  ATIVA
+  ENCERRADA
+}
+
+model Sessao {
+  id       String       @id @default(uuid())
+  quizId   String
+  pin      String       @unique
+  status   StatusSessao @default(AGUARDANDO)
+  criadaEm DateTime     @default(now())
+
+  quiz           Quiz            @relation(fields: [quizId], references: [id])
+  participacoes  Participacao[]
+  relatorioTurma RelatorioTurma?
+
+  @@map("sessoes")
+}
+
+model Participacao {
+  id       String   @id @default(uuid())
+  sessaoId String
+  alunoId  String
+  pontuacao Int      @default(0)
+  respostas Json
+  criadaEm DateTime @default(now())
+
+  sessao              Sessao               @relation(fields: [sessaoId], references: [id])
+  aluno               User                 @relation(fields: [alunoId], references: [id])
+  relatorioIndividual RelatorioIndividual?
+
+  @@unique([sessaoId, alunoId])
+  @@map("participacoes")
+}
+
+model RelatorioIndividual {
+  id             String   @id @default(uuid())
+  participacaoId String   @unique
+  diagnostico    String
+  anotacaoAluno  String?
+  criadoEm       DateTime @default(now())
+
+  participacao Participacao @relation(fields: [participacaoId], references: [id])
+
+  @@map("relatorios_individuais")
+}
+
+model RelatorioTurma {
+  id                String   @id @default(uuid())
+  sessaoId          String   @unique
+  diagnostico       String
+  titulo            String?
+  salvo             Boolean  @default(false)
+  anotacaoProfessor String?
+  criadoEm          DateTime @default(now())
+
+  sessao Sessao @relation(fields: [sessaoId], references: [id])
+
+  @@map("relatorios_turma")
+}

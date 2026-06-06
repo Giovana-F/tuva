@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f8f7ff;
+  --color-foreground: #1e293b;
+  --color-primary: #7c3aed;
+  --color-secondary: #ec4899;
+  --color-accent: #059669;
+  --color-border: #ede9fe;
+  --color-input: #f1f5f9;
+  --color-muted: #94a3b8;
+  --radius: 1rem;
+}
+
+body {
+  background-color: #f8f7ff;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+}
+
+.tuva-bg {
+  background: #f8f7ff;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1.5px solid #ede9fe;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 24px rgba(124, 58, 237, 0.07);
+}
+
+.alt-a { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.alt-b { background: linear-gradient(135deg, #ec4899, #f472b6); }
+.alt-c { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.alt-d { background: linear-gradient(135deg, #10b981, #34d399); }
+
+.badge-purple { background: #ede9fe; color: #7c3aed; }
+.badge-pink   { background: #fce7f3; color: #be185d; }
+.badge-green  { background: #d1fae5; color: #065f46; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+
+.card-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.card-pink   { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.card-green  { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.card-yellow { background: linear-gradient(135deg, #fef3c7, #fde68a); }
